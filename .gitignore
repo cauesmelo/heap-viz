@@ -1,0 +1,46 @@
+build/
+compile_commands.json
+# Object files
+*.o
+*.obj
+
+# Dependency files
+*.d
+
+# Executables
+*.exe
+*.out
+*.a
+*.so
+*.dll
+
+# Core dumps
+core
+core.*
+
+# IDE/project files
+*.log
+*.swp
+*.swo
+*.tmp
+*.user
+*.DS_Store
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Test/coverage files
+*.gcno
+*.gcda
+*.gcov
+
+# Misc
+*.bak
+# End Generation Here
+```
+
+.cache
+.claude
