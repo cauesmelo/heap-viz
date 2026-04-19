@@ -30,7 +30,6 @@ core.*
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 
 # Test/coverage files
 *.gcno
