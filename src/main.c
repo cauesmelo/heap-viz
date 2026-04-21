@@ -1,31 +1,25 @@
 #include "min_heap.h"
 #include "raylib.h"
-#include <stdio.h>
+#include "viz.h"
 
-int main() {
-  InitWindow(800, 600, "Min-Heap Viz");
+int main(void) {
+  InitWindow(VIZ_SCREEN_W, VIZ_SCREEN_H, "Min-Heap Viz");
   SetTargetFPS(60);
 
-  MinHeap h = CreateMinHeap(10);
-
-  AddToMinHeap(&h, 2);
-  AddToMinHeap(&h, 3);
-  AddToMinHeap(&h, 4);
+  // Seed with a small dataset using the O(n) bulk-build path.
+  static const int seed[] = {7, 2, 9, 1, 5, 8, 3, 6, 4};
+  MinHeap          h      = min_heap_from_array(seed, sizeof(seed) / sizeof(seed[0]));
 
   while (!WindowShouldClose()) {
+    viz_update(&h, GetFrameTime());
+
     BeginDrawing();
-
     ClearBackground(RAYWHITE);
-
-    for (int i = 0; i < h.size; i++) {
-      char text[16];
-      sprintf(text, "%d", h.data[i]);
-      DrawText(text, 100 + i * 50, 200, 40, LIGHTGRAY);
-    }
-
+    viz_draw(&h);
     EndDrawing();
   }
 
+  min_heap_destroy(&h);
   CloseWindow();
   return 0;
 }

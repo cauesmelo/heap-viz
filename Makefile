@@ -25,13 +25,14 @@ run: $(TARGET)
 	@./$(TARGET)
 
 watch: all
-	@./$(TARGET) &
+	@./$(TARGET) & echo $$! > $(BUILD_DIR)/.watch.pid
 	@echo "Watching $(SRC_DIR)/ for changes..."
-	@fswatch -l 0.5 -o $(SRC_DIR) | while read -r _; do \
-		pkill -f $(TARGET); \
+	@trap 'kill $$(cat $(BUILD_DIR)/.watch.pid) 2>/dev/null; rm -f $(BUILD_DIR)/.watch.pid; exit 0' INT TERM; \
+	fswatch -l 0.5 -o $(SRC_DIR) | while read -r _; do \
+		kill $$(cat $(BUILD_DIR)/.watch.pid) 2>/dev/null; \
 		echo "Rebuilding..."; \
 		if $(MAKE) --no-print-directory all; then \
-			./$(TARGET) &; \
+			./$(TARGET) & echo $$! > $(BUILD_DIR)/.watch.pid; \
 		fi; \
 	done
 
