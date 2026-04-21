@@ -6,16 +6,16 @@
 
 // --- layout constants ----------------------------------------------------
 
-#define NODE_RADIUS         26
-#define LEVEL_HEIGHT        90
-#define TREE_TOP_Y          110
-#define ARRAY_CELL          44
+#define NODE_RADIUS 26
+#define LEVEL_HEIGHT 90
+#define TREE_TOP_Y 110
+#define ARRAY_CELL 44
 #define ARRAY_BOTTOM_OFFSET 90
 
-#define NODE_FONT  22
+#define NODE_FONT 22
 #define ARRAY_FONT 18
 #define INDEX_FONT 12
-#define HUD_FONT   16
+#define HUD_FONT 16
 #define INPUT_FONT 20
 
 static const float HIGHLIGHT_DURATION = 0.7f;
@@ -23,15 +23,15 @@ static const float HIGHLIGHT_DURATION = 0.7f;
 // --- visual state (file-local) -------------------------------------------
 
 // Most-recently touched index, fades over HIGHLIGHT_DURATION seconds.
-static int   highlight_idx   = -1;
+static int highlight_idx = -1;
 static float highlight_timer = 0.0f;
 
 // Buffer for the number the user is currently typing.
 static char input_buf[8] = {0};
-static int  input_len    = 0;
+static int input_len = 0;
 
 static void flash(int idx) {
-  highlight_idx   = idx;
+  highlight_idx = idx;
   highlight_timer = HIGHLIGHT_DURATION;
 }
 
@@ -55,7 +55,7 @@ static void consume_typed_digits(void) {
   while (c > 0) {
     if (c >= '0' && c <= '9' && input_len < (int)sizeof(input_buf) - 1) {
       input_buf[input_len++] = (char)c;
-      input_buf[input_len]   = '\0';
+      input_buf[input_len] = '\0';
     }
     c = GetCharPressed();
   }
@@ -71,7 +71,7 @@ static void handle_commands(MinHeap *h) {
       flash(h->size - 1);
     }
     input_buf[0] = '\0';
-    input_len    = 0;
+    input_len = 0;
     return;
   }
 
@@ -94,14 +94,15 @@ static void handle_commands(MinHeap *h) {
 
 // --- drawing -------------------------------------------------------------
 
-static void draw_centered_text(const char *text, int cx, int cy, int font, Color c) {
+static void draw_centered_text(const char *text, int cx, int cy, int font,
+                               Color c) {
   int w = MeasureText(text, font);
   DrawText(text, cx - w / 2, cy - font / 2, font, c);
 }
 
 static void draw_node(int idx, float x, float y, int value) {
-  bool  hot    = is_highlighted(idx);
-  Color fill   = hot ? GOLD : SKYBLUE;
+  bool hot = is_highlighted(idx);
+  Color fill = hot ? GOLD : SKYBLUE;
   Color border = hot ? ORANGE : DARKBLUE;
 
   DrawCircle((int)x, (int)y, NODE_RADIUS, fill);
@@ -123,8 +124,8 @@ static void draw_subtree(const MinHeap *h, int i, float x, float y, float dx) {
   if (i >= h->size) {
     return;
   }
-  int   left    = 2 * i + 1;
-  int   right   = 2 * i + 2;
+  int left = 2 * i + 1;
+  int right = 2 * i + 2;
   float child_y = y + LEVEL_HEIGHT;
 
   if (left < h->size) {
@@ -142,13 +143,14 @@ static void draw_subtree(const MinHeap *h, int i, float x, float y, float dx) {
 
 static void draw_array(const MinHeap *h) {
   int total_w = h->size * ARRAY_CELL;
-  int x0      = VIZ_SCREEN_W / 2 - total_w / 2;
-  int y       = VIZ_SCREEN_H - ARRAY_BOTTOM_OFFSET;
+  int x0 = VIZ_SCREEN_W / 2 - total_w / 2;
+  int y = VIZ_SCREEN_H - ARRAY_BOTTOM_OFFSET;
 
-  DrawText("Array (heap stored as a flat buffer):", 20, y - 26, HUD_FONT, DARKGRAY);
+  DrawText("Array (heap stored as a flat buffer):", 20, y - 26, HUD_FONT,
+           DARKGRAY);
 
   for (int i = 0; i < h->size; i++) {
-    int  x   = x0 + i * ARRAY_CELL;
+    int x = x0 + i * ARRAY_CELL;
     bool hot = is_highlighted(i);
 
     DrawRectangle(x, y, ARRAY_CELL, ARRAY_CELL, hot ? GOLD : LIGHTGRAY);
@@ -156,20 +158,24 @@ static void draw_array(const MinHeap *h) {
 
     char text[16];
     snprintf(text, sizeof(text), "%d", h->data[i]);
-    draw_centered_text(text, x + ARRAY_CELL / 2, y + ARRAY_CELL / 2, ARRAY_FONT, BLACK);
+    draw_centered_text(text, x + ARRAY_CELL / 2, y + ARRAY_CELL / 2, ARRAY_FONT,
+                       BLACK);
 
     char idx[8];
     snprintf(idx, sizeof(idx), "%d", i);
-    draw_centered_text(idx, x + ARRAY_CELL / 2, y + ARRAY_CELL + INDEX_FONT, INDEX_FONT, GRAY);
+    draw_centered_text(idx, x + ARRAY_CELL / 2, y + ARRAY_CELL + INDEX_FONT,
+                       INDEX_FONT, GRAY);
   }
 }
 
 static void draw_hud(const MinHeap *h) {
-  DrawText("Type a number, ENTER to add  |  P pop min  |  C clear  |  R demo  |  ESC quit",
+  DrawText("Type a number, ENTER to add  |  P pop min  |  C clear  |  R demo  "
+           "|  ESC quit",
            20, 20, HUD_FONT, DARKGRAY);
 
   char status[64];
-  snprintf(status, sizeof(status), "size=%d  capacity=%d", h->size, h->capacity);
+  snprintf(status, sizeof(status), "size=%d  capacity=%d", h->size,
+           h->capacity);
   int sw = MeasureText(status, HUD_FONT);
   DrawText(status, VIZ_SCREEN_W - sw - 20, 20, HUD_FONT, DARKGRAY);
 

@@ -27,12 +27,14 @@ static void sift_up(MinHeap *h, int i) {
 // Push data[i] down while it's larger than its smallest child. O(log n).
 static void sift_down(MinHeap *h, int i) {
   for (;;) {
-    int left     = 2 * i + 1;
-    int right    = 2 * i + 2;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
     int smallest = i;
 
-    if (left  < h->size && h->data[left]  < h->data[smallest]) smallest = left;
-    if (right < h->size && h->data[right] < h->data[smallest]) smallest = right;
+    if (left < h->size && h->data[left] < h->data[smallest])
+      smallest = left;
+    if (right < h->size && h->data[right] < h->data[smallest])
+      smallest = right;
     if (smallest == i) {
       break;
     }
@@ -47,12 +49,12 @@ static bool ensure_room_for_one_more(MinHeap *h) {
   if (h->size < h->capacity) {
     return true;
   }
-  int  new_capacity = h->capacity > 0 ? h->capacity * 2 : 1;
-  int *new_data     = realloc(h->data, sizeof(int) * (size_t)new_capacity);
+  int new_capacity = h->capacity > 0 ? h->capacity * 2 : 1;
+  int *new_data = realloc(h->data, sizeof(int) * (size_t)new_capacity);
   if (!new_data) {
     return false;
   }
-  h->data     = new_data;
+  h->data = new_data;
   h->capacity = new_capacity;
   return true;
 }
@@ -65,7 +67,7 @@ MinHeap min_heap_create(int capacity) {
   }
   MinHeap h = {0};
   if (capacity > 0) {
-    h.data     = malloc(sizeof(int) * (size_t)capacity);
+    h.data = malloc(sizeof(int) * (size_t)capacity);
     h.capacity = h.data ? capacity : 0; // honest about allocation failure
   }
   return h;
@@ -73,18 +75,14 @@ MinHeap min_heap_create(int capacity) {
 
 void min_heap_destroy(MinHeap *h) {
   free(h->data); // free(NULL) is a no-op, so this is idempotent
-  h->data     = NULL;
-  h->size     = 0;
+  h->data = NULL;
+  h->size = 0;
   h->capacity = 0;
 }
 
-void min_heap_clear(MinHeap *h) {
-  h->size = 0;
-}
+void min_heap_clear(MinHeap *h) { h->size = 0; }
 
-bool min_heap_is_empty(const MinHeap *h) {
-  return h->size == 0;
-}
+bool min_heap_is_empty(const MinHeap *h) { return h->size == 0; }
 
 int min_heap_peek(const MinHeap *h) {
   assert(h->size > 0 && "min_heap_peek on empty heap");

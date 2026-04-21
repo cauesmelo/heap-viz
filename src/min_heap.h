@@ -10,9 +10,9 @@
 // going through accessors. Only the API below is allowed to *mutate* the
 // fields; treat them as read-only outside this module.
 typedef struct {
-  int *data;    // owned buffer of `capacity` ints; NULL if capacity == 0
-  int  size;    // current number of elements (0 <= size <= capacity)
-  int  capacity;
+  int *data; // owned buffer of `capacity` ints; NULL if capacity == 0
+  int size;  // current number of elements (0 <= size <= capacity)
+  int capacity;
 } MinHeap;
 
 // --- Lifecycle -----------------------------------------------------------
@@ -35,7 +35,7 @@ bool min_heap_is_empty(const MinHeap *h);
 // Return the smallest element. Precondition: !min_heap_is_empty(h).
 // Violating the precondition is undefined behavior in release builds and
 // trips an assert in debug builds.
-int  min_heap_peek(const MinHeap *h);
+int min_heap_peek(const MinHeap *h);
 
 // --- Modification --------------------------------------------------------
 
@@ -44,7 +44,7 @@ int  min_heap_peek(const MinHeap *h);
 bool min_heap_add(MinHeap *h, int n);
 
 // Remove and return the smallest element. Same precondition as peek.
-int  min_heap_pop(MinHeap *h);
+int min_heap_pop(MinHeap *h);
 
 // --- Bulk construction ---------------------------------------------------
 
